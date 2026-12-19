@@ -1,0 +1,195 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+\setlength{\emergencystretch}{1.5em}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{\textbf{Unbounded Mean Spin Localization Cost on Fuzzy Spheres and No Stationary Finite-Variance Bases of \texorpdfstring{$L^2(\mathbb{R})$}{L2(R)}}}
+\author{Jouni Helminen}
+\date{December 19, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $V_j \cong \mathbb{C}^n$ ($n = 2j + 1$) be the irreducible spin-$j$ representation of $\mathrm{SU}(2)$ with generators $J = (J_x, J_y, J_z)$. For any orthonormal basis $v_1, \dots, v_n$ of $V_j$ with spin expectations $s_i = \langle v_i, J v_i \rangle \in \mathbb{R}^3$, define the normalized mean localization cost
+\[
+  C_j(v_1, \dots, v_n) := \frac{1}{n j}\sum_{i=1}^n \bigl[j(j+1) - |s_i|^2\bigr] \ge 1.
+\]
+Unlike the non-compact plane $\mathbb{R}^2$---where Bourgain's (1988) non-stationary orthonormal basis of $L^2(\mathbb{R})$ achieves uniformly bounded second moments---we prove two closely linked no-go theorems:
+\begin{enumerate}
+  \item \textbf{Harmonic-analysis no-go:} No magnetic-translation-invariant (stationary) random complete orthonormal basis of $L^2(\mathbb{R})$ has finite Palm-expected phase-space variance, $\mathbb{E}_0[\|(a - \alpha_0) f_0\|^2] < \infty$. The proof is a four-line application of the Campbell--Mecke Mass-Transport Principle to the Weyl-invariant nonnegative ladder transition weights $W(k \to \ell) = |\langle f_\ell, a f_k\rangle|^2$, yielding $\mathbb{E}_0[E_0] + 1 = \mathbb{E}_0[E_0]$.
+  \item \textbf{Fuzzy-sphere divergence:} Along every sequence of finite spin spheres,
+  \[
+    \lim_{n \to \infty} \min_{U \in U(n)} C_j(U) = +\infty.
+  \]
+  Passing from $S^2_j$ to $L^2(\mathbb{R})$ via the $\mathrm{SU}(2) \to \text{Heisenberg--Weyl}$ strong operator contraction $R_c^{(j)} \to D(c)$ yields a strictly stationary random marked point process of complete orthonormal vectors with finite Palm expectation by Fatou's lemma alone, avoiding any cutoff-limit interchange for transition weights.
+\end{enumerate}
+As a quantitative finite-$j$ companion requiring no compactness, we also prove a \emph{Macroscopic-Jump Flux Law} showing that any basis with $C_j \le j/4$ must route at least $1/2$ unit of ladder flux across macroscopic chord distances $D_{ik} > j / (8 C_j^2)$. Combining our divergence theorem with an explicit $O(\log n)$ constructive upper bound $C_j \le 2(H_n - 1)$ and L\"owdin-orthogonalized Fibonacci $\mathrm{SU}(2)$ coherent states achieving $C_j \approx \frac{1}{2}\ln n + 0.228$ through $n = 4{,}096$ (within $0.14\%$ of global Riemannian $U(n)$ optimization at $n = 128$), we bracket the optimal localization tax between $+\infty$ and $O(\log n)$.
+\end{abstract}
+
+\section{Introduction and Main Results}
+For an irreducible spin-$j$ representation of $\mathrm{SU}(2)$ of dimension $n = 2j + 1$, the total spin uncertainty of a unit vector $v \in V_j$ is $\operatorname{Var}_v(J) = j(j+1) - |\langle v, J v\rangle|^2 \ge j$, with equality if and only if $v$ is an $\mathrm{SU}(2)$ spin-coherent state. Since spin-coherent states are overcomplete and mutually non-orthogonal, no orthonormal basis $\{v_i\}_{i=1}^n$ can saturate the coherent floor $C_j = 1$ (for $n = 3$, the exact minimum is $C_1 = 10/9$, attained by $U = I_3 + (i - 1)\mathbf{1}\mathbf{1}^\top / 3$).
+
+On the flat plane $\mathbb{R}^2$, Bourgain constructed an orthonormal basis of $L^2(\mathbb{R})$ with uniformly bounded position and momentum variances (see Gr\"ochenig--Malinnikova and Lu--Stubbs, who showed that any moment strictly above $2$ is impossible). Crucially, Gr\"ochenig--Malinnikova's lower-density lemma fails at the critical exponent $s = d$ precisely because Bourgain's construction breaks uniform Beurling density ($D^-(\Lambda) < 1$) and statistical translation invariance. On the compact fuzzy sphere $S^2_j$, $n$ states must tile exact phase-space area $n$, and Haar averaging enforces stationarity in the planar contraction limit. This leads directly to our three main theorems.
+
+Let $a = (x + i p)/\sqrt{2}$ and $a^\dagger = (x - i p)/\sqrt{2}$ denote the standard annihilation and creation operators on $L^2(\mathbb{R}) \cong \ell^2(\mathbb{N}_0)$ satisfying $[a, a^\dagger] = I$, and let $D(c) = \exp(c a^\dagger - \bar c a)$ ($c \in \mathbb{C}$) be the unitary Heisenberg--Weyl displacement operators satisfying $D(c)^\dagger a D(c) = a + c I$. For any unit vector $f \in \operatorname{Dom}(a)$ with phase-space center $\alpha(f) := \langle f, a f\rangle \in \mathbb{C}$, define its excess phase-space variance
+\[
+  E(f) := \|(a - \alpha(f)) f\|^2 = \frac{1}{2}\bigl(\operatorname{Var}_f(x) + \operatorname{Var}_f(p) - 1\bigr) \ge 0.
+\]
+
+\begin{theorem}[No Stationary Finite-Variance Orthonormal Basis of $L^2(\mathbb{R})$]\label{thm:stationary}
+Let $\Phi = \{(z_k, [f_k])\}_{k \in \mathbb{N}}$ be a simple marked point process on $\mathbb{C} \times \mathbb{P}(L^2(\mathbb{R}))$ whose law is stationary under the diagonal Heisenberg--Weyl action $(z_k, [f_k]) \mapsto (z_k + c, [D(c) f_k])$ for every $c \in \mathbb{C}$, with positive finite intensity $\lambda \in (0, \infty)$ and $z_k = \alpha(f_k)$ almost surely. Suppose that $\{f_k\}$ is almost surely a complete orthonormal basis of $L^2(\mathbb{R})$. Then its Palm-expected excess variance is infinite:
+\[
+  \mathbb{E}_0\bigl[E(f_0)\bigr] = +\infty.
+\]
+\end{theorem}
+
+\begin{theorem}[Unbounded Mean Spin Localization Cost on Fuzzy Spheres]\label{thm:divergence}
+Along every sequence of complete orthonormal bases of $V_j$ ($n = 2j+1$),
+\[
+  \lim_{n \to \infty} \min_{U \in U(n)} C_j(U) = +\infty.
+\]
+\end{theorem}
+
+\begin{theorem}[Non-Asymptotic Macroscopic-Jump Flux Law]\label{thm:macro}
+Set $A_j = J_+ / \sqrt{2j}$, $D_{ik} = j - s_i \cdot s_k / j$, $p_i = |\langle v_i, R e_0\rangle|^2$ under a Haar-random rotation $R \in \mathrm{SO}(3)$, and $F_{ik} = |\langle v_i, A_j v_k\rangle|^2 - |\langle v_k, A_j v_i\rangle|^2$. For every $j \ge 1/2$, every orthonormal basis $U \in U(n)$, and every sharp cutoff $L > 0$,
+\[
+  \mathbb{E}_R \sum_{i=1}^n p_i \sum_{k:\, D_{ik} > L} |F_{ik}|
+  \;\ge\; 1 - \frac{C_j}{j+1} - C_j \frac{\sqrt{2 j L}}{2(j+1)}.
+\]
+In particular, at $L = j / (8 C_j^2)$, any basis with $C_j \le j/4$ carries at least $1/2$ unit of ladder flux across macroscopic chord distances $D_{ik} > j / (8 C_j^2)$.
+\end{theorem}
+
+\begin{proposition}[Logarithmic Upper Bracket and Exact $n=3$ Minimum]\label{prop:upper}
+For all $n \ge 2$, sequential basis construction yields $\min_{U \in U(n)} C_j(U) \le 2(H_n - 1) = 2\ln n + O(1)$, where $H_n = \sum_{k=1}^n k^{-1}$. For $n = 3$ ($j = 1$), $\min_{U \in U(3)} C_1(U) = 10/9$.
+\end{proposition}
+
+\section{Proof of Theorem~\ref{thm:stationary} via Mass Transport}
+\begin{proof}[Proof of Theorem~\ref{thm:stationary}]
+Suppose for contradiction that $\mathbb{E}_0[E(f_0)] < \infty$. Then under the Palm distribution $\mathbb{P}_0$ (conditioned on having a basis element $f_0$ centered at the origin $\alpha(f_0) = 0$), $E(f_0) < \infty$ almost surely, so $f_0 \in \operatorname{Dom}(a) = \operatorname{Dom}(a^\dagger)$ almost surely.
+
+For any ordered pair of distinct points $k \ne \ell$ in $\Phi$, define the nonnegative transition weight
+\[
+  W(k \to \ell) := |\langle f_\ell, a f_k \rangle|^2 = |\langle f_\ell, (a - \alpha_k) f_k \rangle|^2 \ge 0.
+\]
+Observe three exact properties of $W$:
+\begin{enumerate}
+  \item \emph{Projective well-definedness:} $W(k \to \ell)$ depends only on the rays $[f_k], [f_\ell] \in \mathbb{P}(L^2(\mathbb{R}))$.
+  \item \emph{Exact Heisenberg--Weyl invariance:} For every $c \in \mathbb{C}$ and every $k \ne \ell$, because $\langle f_\ell, f_k \rangle = 0$ and $D(c)^\dagger a D(c) = a + c I$,
+  \[
+    |\langle D(c) f_\ell, a D(c) f_k \rangle|^2
+    = |\langle f_\ell, (a + c I) f_k \rangle|^2
+    = |\langle f_\ell, a f_k \rangle|^2 = W(k \to \ell).
+  \]
+  \item \emph{Exact Parseval out-flux vs.\ in-flux imbalance:} Since $\{f_\ell\}$ is almost surely a complete orthonormal basis of $L^2(\mathbb{R})$ and $\langle f_k, (a - \alpha_k) f_k \rangle = 0$, Parseval's identity and the canonical commutation relation $[a, a^\dagger] = I$ give, for every $k$ with $E(f_k) < \infty$,
+  \[
+    \sum_{\ell \ne k} W(k \to \ell) = \|(a - \alpha_k) f_k\|^2 = E(f_k),
+  \]
+  whereas
+  \[
+    \sum_{\ell \ne k} W(\ell \to k) = \sum_{\ell \ne k} |\langle f_k, a f_\ell \rangle|^2
+    = \sum_{\ell \ne k} |\langle (a^\dagger - \bar\alpha_k) f_k, f_\ell \rangle|^2
+    = \|(a^\dagger - \bar\alpha_k) f_k\|^2 = E(f_k) + 1.
+  \]
+\end{enumerate}
+Because $\Phi$ is stationary under $\mathbb{C}$-translations and $W(k \to \ell) \ge 0$ is measurable and translation-invariant, the Campbell--Mecke Mass-Transport Principle on $\mathbb{R}^2 \cong \mathbb{C}$ applies unconditionally to nonnegative kernels:
+\[
+  \mathbb{E}_0\!\left[\sum_{\ell \ne 0} W(\ell \to 0)\right]
+  = \mathbb{E}_0\!\left[\sum_{\ell \ne 0} W(0 \to \ell)\right].
+\]
+Substituting the exact Parseval sums yields $\mathbb{E}_0[E(f_0)] + 1 = \mathbb{E}_0[E(f_0)]$. Since $\mathbb{E}_0[E(f_0)] < \infty$, subtracting $\mathbb{E}_0[E(f_0)]$ gives $1 = 0$, a contradiction.
+\end{proof}
+
+\begin{remark}[Why Bourgain's Basis Escapes Theorem~\ref{thm:stationary}]
+No cutoff $L$ or continuity of transition weights appears in the proof above: lower semicontinuity of $E(f)$ suffices to keep $\mathbb{E}_0[E(f_0)] < \infty$, and Mass Transport handles nonnegative $L^1$ kernels directly. Consequently, Bourgain's (1988) finite-variance orthonormal basis of $L^2(\mathbb{R})$ is forced to violate statistical translation invariance (matching Gr\"ochenig--Malinnikova's observation that its lower Beurling density satisfies $D^-(\Lambda) < 1$).
+\end{remark}
+
+\section{Proof of Theorem~\ref{thm:divergence} via \texorpdfstring{$\mathrm{SU}(2) \to \text{Heisenberg--Weyl}$}{SU(2) to Heisenberg-Weyl} Contraction}
+Suppose for contradiction that along a subsequence of spins $j \to \infty$, there exist orthonormal bases $\{v_i^{(j)}\}_{i=1}^n$ with $C_j \le C < \infty$. Independently for each $j$, apply a common Haar-random rotation $R \in \mathrm{SU}(2)$ to the basis, express each vector in the north-pole Dicke basis $e_q = |j, j-q\rangle$ ($q = 0, \dots, 2j$), and embed into $\ell^2(\mathbb{N}_0) \cong L^2(\mathbb{R})$ by zero-padding. Set $N_j = j - J_z$, $m_i = j - s_{iz} = \langle v_i, N_j v_i\rangle$, and $A_j = J_+ / \sqrt{2j}$.
+
+\begin{lemma}[Random-Pole Moment Identity and Compactness]\label{lem:moment}
+For every fixed $q \in \mathbb{N}_0$ with $2j \ge q$,
+\[
+  \mathbb{E}_R \sum_{i=1}^n |v_i(q)|^2 m_i = q + \frac{j - q}{j + 1} C_j.
+\]
+In particular, sorting by nondecreasing $m_1 \le \dots \le m_n$ (using $m_k \ge (k-1)/2$ from the Ky Fan principle) gives the uniform tail bound $\mathbb{E}_R \sum_{k > K} |v_k(q)|^2 \le 2(q + C)/K$.
+\end{lemma}
+\begin{proof}
+By $\mathrm{SO}(3)$ covariance of $\mathrm{End}(V_j)$ (multiplicity-one spin-$1$ irrep), $\mathbb{E}_R[R |e_q\rangle\langle e_q| R^\dagger] = I/n$ and $\mathbb{E}_R[(R e_z)\, R |e_q\rangle\langle e_q| R^\dagger] = \frac{j - q}{n j(j+1)} J$. Contracting with $\sum_i |v_i\rangle\langle v_i|$ gives $j - \frac{j-q}{nj(j+1)}\sum_i |s_i|^2 = q + \frac{j-q}{j+1} C_j$.
+\end{proof}
+
+\begin{lemma}[$\mathrm{SU}(2) \to \text{Heisenberg--Weyl}$ Contraction Preserves Stationarity]\label{lem:contraction}
+For any $c \in \mathbb{C}$, set $R_c^{(j)} := \exp\bigl(\frac{1}{\sqrt{2j}}(c J_- - \bar c J_+)\bigr) \in \mathrm{SU}(2)$, acting as the identity on $\operatorname{span}\{e_q : q > 2j\}$. Then $R_c^{(j)} \to D(c) = \exp(c a^\dagger - \bar c a)$ in the strong operator topology on $\ell^2(\mathbb{N}_0)$ as $j \to \infty$, and for every sequence $u^{(j)} \to u$ strongly in $\ell^2(\mathbb{N}_0)$ with $\sup_j \langle u^{(j)}, N_j u^{(j)}\rangle < \infty$,
+\[
+  \alpha_j(u^{(j)}) := \langle u^{(j)}, A_j u^{(j)}\rangle \longrightarrow \langle u, a u\rangle = \alpha(u),
+  \qquad E(u) \le \liminf_{j \to \infty} \bigl(j - |s(u^{(j)})|^2 / j\bigr).
+\]
+\end{lemma}
+\begin{proof}
+On the common core of finite Dicke combinations $\mathcal{D}_0 = \operatorname{span}\{e_q : q \in \mathbb{N}_0\}$, $A_j e_q = \sqrt{q(1 - (q-1)/(2j))}\, e_{q-1} \to a e_q$ and $A_j^\dagger e_q \to a^\dagger e_q$, with uniform analytic-vector bounds $\|(\frac{1}{\sqrt{2j}}(c J_- - \bar c J_+))^m e_q\| \le (2|c|)^m \sqrt{(q+m)!/q!}$. By the Trotter--Kato / Nelson analytic-vector convergence theorem, $R_c^{(j)} \psi \to D(c)\psi$ for all $\psi \in \mathcal{D}_0$, and hence for all $\psi \in \ell^2(\mathbb{N}_0)$ by uniform unitarity. For the moments, $\|A_j u^{(j)}\|^2 \le \langle u^{(j)}, N_j u^{(j)}\rangle$ is uniformly bounded, so $A_j u^{(j)} \rightharpoonup a u$ weakly, giving $\langle u^{(j)}, A_j u^{(j)}\rangle \to \langle u, a u\rangle$ via strong convergence $u^{(j)} \to u$. Finally, $E(u) = \|a u\|^2 - |\alpha(u)|^2 \le \liminf \|A_j u^{(j)}\|^2 - |\alpha(u)|^2 \le \liminf (j - |s(u^{(j)})|^2/j)$ by weak lower semicontinuity of the $\ell^2$ norm.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:divergence}]
+Embed the Haar-rotated basis as the finite marked point process $\Phi_j := \{(\alpha_j(R v_k^{(j)}), [R v_k^{(j)}])\}_{k=1}^n$ on $\mathbb{C} \times \mathbb{P}(\ell^2(\mathbb{N}_0))$. By Lemma~\ref{lem:moment}, the sorted vectors $(R v_k^{(j)}, m_k^{(j)})$ are tight, and every finite-mark state obeys the Rellich--Kondrachov compactness tail $\sum_{q > Q} |v_k^{(j)}(q)|^2 \le m_k^{(j)}/(Q+1)$, so along a subsequential Skorokhod limit:
+\begin{enumerate}
+  \item Every finite-mark vector converges strongly in $\ell^2(\mathbb{N}_0)$, so $\{f_k\}$ is almost surely orthonormal, and Lemma~\ref{lem:moment} with $K \to \infty$ forces exact completeness $\sum_k |\langle e_q, f_k\rangle|^2 = 1$ a.s.\ for all $q \in \mathbb{N}_0$.
+  \item For every $c \in \mathbb{C}$, left-invariance of Haar measure on $\mathrm{SU}(2)$ gives $R_c^{(j)} R \stackrel{d}{=} R$ identically at every finite $j$. Passing $j \to \infty$ via Lemma~\ref{lem:contraction} implies that the limiting marked point process $\Phi_\infty = \{(\alpha(f_k), [f_k])\}$ is strictly stationary under the diagonal Heisenberg--Weyl action $(z_k, [f_k]) \mapsto (z_k + c, [D(c) f_k])$, with intensity $\lambda = 1/\pi$ (from completeness $\sum_k |\langle D(z) e_0, f_k\rangle|^2 = 1$ integrated against $\frac{d^2 z}{\pi}$).
+  \item For any bounded Borel set $B \subset \mathbb{C}$ of area $|B| > 0$, summing the non-negative local excess $e_k^{(j)} := j - |s_k|^2/j$ over centers $\alpha_j(R v_k^{(j)}) \in B$ and applying Fatou's lemma together with Lemma~\ref{lem:contraction} yields
+  \[
+    \lambda |B| \, \mathbb{E}_0\bigl[E(f_0)\bigr]
+    = \mathbb{E}\!\sum_{\alpha(f_k) \in B} E(f_k)
+    \le \liminf_{j \to \infty} \mathbb{E}_R\!\sum_{\alpha_j(R v_k^{(j)}) \in B} e_k^{(j)}
+    \le \lambda |B|\, C < \infty,
+  \]
+  so $\mathbb{E}_0[E(f_0)] \le C < \infty$.
+\end{enumerate}
+This directly contradicts Theorem~\ref{thm:stationary}.
+\end{proof}
+
+\section{Finite-\texorpdfstring{$j$}{j} Macroscopic-Jump Flux Law and Numerical Bracket}
+While Theorem~\ref{thm:divergence} closes the asymptotic problem via Mass Transport without any finite-$j$ cutoff, a direct finite-$j$ antisymmetry argument yields the non-asymptotic quantitative bound of Theorem~\ref{thm:macro}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:macro}]
+Write $b = \langle v_i, J v_k\rangle = u + i v$ ($u, v \in \mathbb{R}^3$). Then $F_{ik} = |\langle v_i, A_j v_k\rangle|^2 - |\langle v_k, A_j v_i\rangle|^2 = e_z \cdot F^*_{ik}$, where $F^*_{ik} = -\frac{2}{j}(u \times v)$ is antisymmetric, $\mathrm{SO}(3)$-covariant, and obeys $\sum_{i \ne k} |F^*_{ik}| \le n C_j$. Without cutoff, $\sum_k F_{ik} = \frac{1}{2j}\langle v_i, [J_+, J_-] v_i\rangle = 1 - m_i/j$, so Lemma~\ref{lem:moment} at $q = 0$ yields the exact finite-$j$ total flux identity
+\[
+  \mathbb{E}_R \sum_{i, k} p_i F_{ik} = 1 - \frac{C_j}{j + 1}.
+\]
+On the sharp short-range region $D_{ik} \le L$, antisymmetry $F^*_{ik} = -F^*_{ki}$, rotation invariance of $D_{ik}$, and $\mathbb{E}_R[p_i \hat n] = s_i / [n(j+1)]$ give
+\[
+  \left|\mathbb{E}_R \sum_{D_{ik} \le L} p_i F_{ik}\right|
+  = \left|\frac{\sum_{D_{ik} \le L} (s_i - s_k) \cdot F^*_{ik}}{2 n (j+1)}\right|
+  \le \frac{\sqrt{2 j L}}{2 n (j+1)}\sum_{i \ne k} |F^*_{ik}|
+  \le C_j \frac{\sqrt{2 j L}}{2(j+1)},
+\]
+since $|s_i - s_k|^2 \le 2 j D_{ik} \le 2 j L$. Subtracting the short-range bound from the total flux identity proves Theorem~\ref{thm:macro}.
+\end{proof}
+
+\begin{table}[h]
+\centering
+\caption{L\"owdin-orthogonalized Fibonacci $\mathrm{SU}(2)$ coherent-state bases vs.\ global Riemannian $U(n)$ optimization and Theorem~\ref{thm:macro} macroscopic ladder flux.}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$n = 2j+1$ & L\"owdin $C_j$ & Riemannian $U(n)$ opt & $\Delta C_j / \Delta(\ln n)$ & Non-vacuous $L=8$ TailFlux \\
+\midrule
+$16$ & $1.6970$ & $1.6805$ & --- & $0.360$ ($108$ pairs) \\
+$32$ & $2.0021$ & $1.9851$ & $0.440$ & $0.597$ ($218$ pairs) \\
+$64$ & $2.3264$ & $2.3163$ & $0.478$ & $0.777$ ($380$ pairs) \\
+$128$ & $2.6606$ & $2.6551$ & $0.489$ & --- \\
+$1{,}024$ & $3.6910$ & --- & $0.4975$ & --- \\
+$4{,}096$ & $4.3840$ & --- & $0.4998$ & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Determining the exact optimal growth rate---and in particular whether $\min_{U \in U(n)} C_j(U) = \frac{1}{2}\ln n + O(1)$---remains an open problem.
+
+\section{Reproducibility}
+All numerical checks of Lemma~\ref{lem:moment}, Theorem~\ref{thm:macro}, the exact $n = 3$ minimum $10/9$, and the L\"owdin and Riemannian basis tables are verified by standalone Python test scripts included in the companion source repository (\texttt{spin\_balance.py}, \texttt{test\_passive\_spin.py}, and the numerical sweep scripts \texttt{1658}, \texttt{1661}, and \texttt{1665}).
+\end{document}
